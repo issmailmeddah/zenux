@@ -4,16 +4,16 @@
     "version": "3.0.0",
     "language": "en",
     "╔═ 𝙱𝙾𝚃 ═╗": "",
-    "BOTNAME": "⎯꯭𓆩꯭𝆺𝅥😽ꤪ𝐉⃞𝆠፝֟𝐔⃞𝆠፝֟𝐈ꜛ國࿐",
+    "BOTNAME": "⎯꯭𓆩꯭𝆺𝅥 ⏤͟͞🪼 𝗹𝗲𝗼𝗡𝗮𝗿𝗱𝗼 𝗕𝗢𝗧 🌸🪽",
     "BOTADMINNAME": "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐",
     "PREFIX": ".",
     "usePrefix": true,
     "APPSTATEPATH": "appstate.json",
     "╔═ 𝙰𝙳𝙼𝙸𝙽 ═╗": "",
     "ADMINBOT": [
-        "11111111111111",
-        "22222222222222",
-        "33333333333333"
+        "61596892462208",
+        "",
+        ""
     ],
     "╔═ 𝙳𝙴𝚅 ═╗": "",
     "DEVELOPER": [
@@ -22,7 +22,7 @@
         "66666666666666"
     ],
     "╔═ 𝚂𝙴𝚃 ═╗": "",
-    "adminOnly": false,
+    "adminOnly": true,
     "allowInbox": true,
     "autoSent": true,
     "autoClean": true,
