@@ -35,7 +35,6 @@ const USER_COOLDOWN = 5 * 60 * 1000;
 const userCooldowns = new Map();
 
 // ── Send Message ──
-// No auto-delete
 function sendMessage(api, msg, threadID, replyID) {
   return api.sendMessage(
     msg,
@@ -71,7 +70,7 @@ function getPrefix() {
   );
 }
 
-// ── Command Information ──
+// ── Command Info ──
 async function sendCommandInfo(api, event, commandName) {
   const { threadID, messageID } = event;
   const { commands } = global.client;
@@ -89,9 +88,9 @@ async function sendCommandInfo(api, event, commandName) {
 ║  ❌ ${toMono("NOT FOUND")} ❌  ║
 ╚════════════════╝
 
-「 ${commandName} 」 ${toMono("command not found")}!
+「 ${toMono(commandName)} 」 ${toMono("command not found")}!
 
-📌 ${toMono("All commands")}: ${prefix}help`,
+📌 ${toMono("All commands")}: ${toMono(prefix + "help")}`,
 
       threadID,
       messageID
@@ -103,11 +102,11 @@ async function sendCommandInfo(api, event, commandName) {
 
   const botName =
     cfgJson.BOTNAME ||
-    "MR ISSMAIL BOT";
+    "⎯꯭𓆩꯭𝆺𝅥😻⃞𝐑⃞𝐈⃞𝐘⃞𝐀⃞༢࿐";
 
   const ownerName =
     cfgJson.OWNER_NAME ||
-    "MR ISSMAIL";
+    "乛 M𝆠፝֟R ཐི༏ཋྀ JU𝆠፝֟W𝆠፝֟ELꜛཐི༏ཋྀ࿐";
 
   const permMap = {
     0: "👤 " + toMono("All User"),
@@ -117,8 +116,7 @@ async function sendCommandInfo(api, event, commandName) {
   };
 
   const perm =
-    permMap[cfg.hasPermssion] ||
-    permMap[0];
+    permMap[cfg.hasPermssion] || permMap[0];
 
   const infoText =
 `╔════════════════╗
@@ -145,10 +143,9 @@ async function sendCommandInfo(api, event, commandName) {
   );
 }
 
-// ── Main Help ──
+// ── Main Help Function ──
 async function sendHelp(api, event, args) {
 
-  // .help commandName
   if (args && args.length > 0) {
     return sendCommandInfo(
       api,
@@ -164,7 +161,7 @@ async function sendHelp(api, event, args) {
   const allCmds = [
     ...new Set(
       [...commands.keys()]
-        .map(n => String(n || "").trim())
+        .map(n => (n || "").trim())
         .filter(Boolean)
     )
   ].sort((a, b) =>
@@ -176,7 +173,6 @@ async function sendHelp(api, event, args) {
     .map(cmd => `- ${cmd}`)
     .join("\n");
 
-  // Final help text
   const finalText =
 `MR ISSMAIL BOT COMMAND LIST
 ━━━━━━━━━━━━━━━━━━━━━━━━
@@ -186,7 +182,7 @@ ${commandList}
 ━━━━━━━━━━━━━━━━━━━━━━━━
 Total: ${allCmds.length} Commands`;
 
-  // Image
+  // Help image
   const cacheDir =
     __dirname + "/cache";
 
@@ -197,7 +193,6 @@ Total: ${allCmds.length} Commands`;
     "https://i.postimg.cc/mgptPHNB/1794584424151.jpg";
 
   try {
-
     fs.ensureDirSync(cacheDir);
 
     const res = await axios({
@@ -219,18 +214,10 @@ Total: ${allCmds.length} Commands`;
       api.sendMessage(
         {
           body: finalText,
-          attachment:
-            fs.createReadStream(imgPath)
+          attachment: fs.createReadStream(imgPath)
         },
-
         threadID,
-
         (err, info) => {
-
-          // Delete only the temporary
-          // image file from server.
-          // The Messenger message itself
-          // is NOT deleted.
 
           try {
             fs.unlinkSync(imgPath);
@@ -243,32 +230,27 @@ Total: ${allCmds.length} Commands`;
             );
           }
         },
-
         messageID
       );
 
     });
 
     writer.on("error", () => {
-
       sendMessage(
         api,
         finalText,
         threadID,
         messageID
       );
-
     });
 
   } catch (error) {
 
     console.error(
-      "Help image error:",
+      "Error:",
       error
     );
 
-    // If image fails,
-    // send the text normally.
     sendMessage(
       api,
       finalText,
@@ -292,11 +274,9 @@ module.exports.run = async function ({
   } = event;
 
   const now = Date.now();
-
   const last =
     userCooldowns.get(senderID);
 
-  // 5 minute cooldown
   if (
     last &&
     now - last < USER_COOLDOWN
@@ -340,5 +320,3 @@ ${toMono("Please wait")}: ${min} ${toMono("minutes")} ${sec} ${toMono("seconds")
     args
   );
 };
-
-ملاحظة مهمة: "fs.unlinkSync(imgPath)" باقي فالكود، ولكن هادي غير كتحيد الصورة المؤقتة من سيرفر البوت من بعد ما تتبعت، وما كتحدفش رسالة "help" من Messenger. الرسالة والصورة اللي وصلات للقروب غادي يبقاو.
