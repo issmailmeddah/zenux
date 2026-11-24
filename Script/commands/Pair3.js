@@ -9,7 +9,7 @@ const baseApiUrl = async () => {
 
 module.exports = {
         config: {
-                name: "pair",
+                name: "pair3",
                 version: "1.7",
                 author: "MahMUD",
                 countDown: 10,
