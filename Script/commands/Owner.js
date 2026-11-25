@@ -3,7 +3,7 @@ const axios = require("axios");
 
 module.exports.config = {
   name: "owner",
-  version: "1.0.0",
+  version: "1.0.1",
   hasPermssion: 0,
   credits: "BASSIT",
   description: "Show owner profile",
@@ -18,19 +18,18 @@ module.exports.run = async function ({ api, event }) {
   const imageURL =
     "https://i.postimg.cc/G2rPzsfN/file-000000007e3c81f596e39a74c2b7e01f.jpg";
 
-  const message =
+  const ownerInfo =
 `▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+👑 OWNER PROFILE 👑
 
-👑 **OWNER PROFILE** 👑
-
-☢️ **Name:** Ismail 🍒
-☢️ **Surname:** Meddah 🪽
-☢️ **Nickname:** Bassit 🥝
-☢️ **Age:** 15+ 🐤
-☢️ **Relationship Status:** In Love 🩷
-☢️ **Country:** Morocco 🇲🇦
-☢️ **Hobby:** Programming 👨‍💻
-☢️ **Contact:** +63 975 292 3454 🟢
+☢️ Name: Ismail 🍒
+☢️ Surname: Meddah 🪽
+☢️ Nickname: Bassit 🥝
+☢️ Age: 15+ 🐤
+☢️ Relationship Status: In Love 🩷
+☢️ Country: Morocco 🇲🇦
+☢️ Hobby: Programming 👨‍💻
+☢️ Contact: +63 975 292 3454 🟢
 
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔`;
 
@@ -56,7 +55,7 @@ module.exports.run = async function ({ api, event }) {
     writer.on("finish", () => {
       api.sendMessage(
         {
-          body: message,
+          body: ownerInfo,
           attachment: fs.createReadStream(imagePath)
         },
         threadID,
@@ -74,10 +73,10 @@ module.exports.run = async function ({ api, event }) {
     });
 
     writer.on("error", (err) => {
-      console.error("Image download error:", err);
+      console.error("Image write error:", err);
 
       api.sendMessage(
-        message,
+        ownerInfo,
         threadID,
         null,
         messageID
@@ -88,11 +87,10 @@ module.exports.run = async function ({ api, event }) {
     console.error("Owner image error:", error);
 
     api.sendMessage(
-      message,
+      ownerInfo,
       threadID,
       null,
       messageID
     );
   }
 };
-
